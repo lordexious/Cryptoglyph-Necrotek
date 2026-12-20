@@ -17,12 +17,12 @@ H = 4 * PITCH
 BG, CARD, BORDER = '#0b1513', '#10231d', '#2e473d'
 INK, MUTED, ACCENT = '#d5f8db', '#91ae9b', '#72cd91'
 # Occupancy masks in left/right order, not universal or canonical meanings.
-MOOD = {'command': 1, 'query': 2, 'assert': 3}
+MOOD = {'command': 3, 'query': 2, 'assert': 1}
 PRED = {'state': 0, 'set': 1, 'observe': 2, 'hold': 3}
 ENTITY = {'entity': 0, 'construct': 1, 'system': 2, 'installation': 3}
 STATE = {None: 0, 'active': 1, 'dormant': 2}
 SIDES = ((1, -1), (2, 1))
-PROFILE = 'axial-semantic@0.1-study1'
+PROFILE = 'axial-semantic@0.1-study1-r1'
 
 @dataclass(frozen=True)
 class Clause:
@@ -199,7 +199,7 @@ def anatomy():
         x=93 if side==-1 else 810
         out += [t(x,y-9,heading,20,700,ACCENT),t(x,y+16,detail,14,400,MUTED)]
     out += [t(810,gy+PITCH*u-9,'Header topology',20,700,ACCENT),
-            t(810,gy+PITCH*u+16,'Left half: command',14,400,MUTED),
+            t(810,gy+PITCH*u+16,'Full bar: command',14,400,MUTED),
             t(810,gy+2*PITCH*u-9,'Central connection',20,700,ACCENT),
             t(810,gy+2*PITCH*u+16,'Predicate → target',14,400,MUTED),
             t(580,670,'Primary node Ø1U • lateral nodes Ø0.55U • stroke 0.13U • lanes ±1.35U',15,400,MUTED,'middle')]

@@ -22,8 +22,33 @@ An important distinction is between the writing system (encoding and decoding te
 - Community visual survey (Short_Dance7616): https://www.reddit.com/r/Necrontyr/comments/191ryta/all_necron_transfers_i_could_find_across_official/
 - Community commentary and decoding discussion (Ochmusha): https://www.reddit.com/r/Necrontyr/comments/1iww5w5/the_ultimate_necron_transfer_sheet_decoding_guide/
 - Secondary lore reference, Necron Lexicon, Glyphs and Hieroglyphs; cites Codex: Necrons, 7th Edition: https://wh40k.lexicanum.com/wiki/Necron_Lexicon
+- Primary lore overview, Warhammer Community, What is Biotransference? (2020): https://www.warhammer-community.com/en-gb/articles/10vZnrg0/what-is-biotransference/
+- Primary author interview, Warhammer Community, How the Twice-Dead King Series Offers Deep Insights Into the Madness of the Necron Mind (2021): https://www.warhammer-community.com/en-gb/articles/domBsgPq/how-the-twice-dead-king-series-offers-deep-insights-into-the-madness-of-the-necron-mind/
+- Secondary summary of interstitial communication, citing Nate Crowley's The Twice-Dead King: Ruin, chapters 1, 2, 4, 5, 6 and 9: https://wh40k.lexicanum.com/wiki/Interstitial_carrier_wave
+- Secondary summary of nodal command, citing Apocalypse, pp. 162–165: https://wh40k.lexicanum.com/wiki/Nodal_Command
+- Community reproduction of author comments on light-based nuance, parallel emphasis layers and the analogy to musical notation (treat as indirect author commentary, not a published canonical grammar): https://www.reddit.com/r/Necrontyr/comments/p3fkim
 
 The original fan cipher is the legacy basis; the official transfer sheets supplied by EXIOUS are visual references, not an alphabet or license to reproduce their artwork. The community guide's proposed linguistic interpretations are hypotheses. Lexicanum's account supports the general concept of hierarchical emblems through structural simplification, not a full official decoding key. Do not import, trace, or reproduce official emblem or decal designs. Design original symbols following shared abstract principles; do not imply official affiliation or canonical translation.
+
+### 2.1 Lore-grounded design philosophy
+
+Necrotek MUST remain an original constructed writing system informed by the fictional Necrons' culture, cognition and methods of communication, rather than an assertion that their official script has been deciphered. Its aesthetic should express purpose, not arbitrary alien decoration.
+
+The lore basis is that an ancient organic Necrontyr culture became mechanical through biotransference; surviving minds retain varying degrees of personality and operate under inherited programming and hierarchical command systems. The published fiction describes interstitial carrier-wave communication used for commands, private exchanges and nonfacial emotional signals. Written glyphs and emblems predate the present machine society, and dynastic glyph variants can indicate differences in status. The sources do not establish a complete canonical grammar, alphabet, positional grid, or numerical base. The following are interpretations and project design choices, not claims about canonical symbols.
+
+| Lore characteristic | Necrotek design interpretation |
+| --- | --- |
+| Ancient culture surviving in mechanical bodies | Combine durable monumental legibility and ceremonial depth with strict reproducible geometry. Preserve a conventional text layer; do not reduce all expression to machine instructions. |
+| Mechanized cognition and signal-like communications | Favor deterministic, structured encodings, consistent placement, explicit boundaries, and reversible rules. Optimize for meaningful density rather than maximum visual complexity. |
+| Interstitial communication and nonverbal glyph-signifiers | Provide an optional, separately decoded context/emphasis channel alongside primary text or concepts; branch placement can carry explicit scoped qualifiers without changing the primary message. |
+| Nodal organization and command hierarchy | Model relationships as defined links and shared anchors. Major glyph families may encode identity, authority, scope and rank through stable, declared additions or omissions. |
+| Long-lived records and changing dynastic traditions | Keep versioned registries and compatibility profiles. Favor geometry that remains decipherable in monochrome and permits cultural stylistic variation without altering its underlying meaning. |
+
+The approved geometric principle is **consistent geometric alignment without requiring visual symmetry** (EXIOUS, 2026-12-20). Precision applies to intentional node positions and relations, not enforced mirroring. A glyph may be asymmetric through occupancy of valid positions, directional connections, optional modifiers, and structural branching. Apparent misalignment is not meaningful unless a profile explicitly defines it.
+
+The project SHOULD explore a multi-channel inscription: a central text or concept sequence with optional side-lane modifiers for context, emphasis, relation and hierarchy. Secondary layers MUST have declared scope and identity and MUST NOT be confused with decorative styling or accidental offsets. A later formal grammar may reserve distinct marks for tone (for example assertion, inquiry, urgency or emphasis) and for command/response protocols. These are candidate classes; none imply an approved mapping, official language, or a universal command format. Keep them optional, human-decodable and distinct from the orthographic payload.
+
+The protocol and numeration layers may eventually support bounded message framing and validation (e.g., explicit class/length delimiters and optional check features). Binary numeration is our engineering choice, not an established Necron canonical radix. Do not introduce redundancy or ornaments into the base writing solely for appearance.
 
 ## 3. Profiles and compatibility
 
@@ -81,6 +106,11 @@ These are recovered starting proportions from earlier axial-script exploration, 
 
 Small nodes and thin strokes MUST survive clean monochrome rendering. Intentionally detached elements MUST have a defined minimum clearance and anchor relationship. As a provisional prototype clearance criterion, nonjoining strokes should have at least 0.12 U clear space between their visible outlines; exception motifs require explicit validation.
 
+
+**Grid and alignment (approved principle).** For each new profile, assign each structural node to a named axis or lateral lane and, where a shared horizontal datum is intended, to a defined row or pitch. Centers sharing a lane MUST share its x coordinate; centers sharing a row MUST share its y coordinate, except where the registry explicitly defines a purposeful geometric feature. Asymmetric occupancy and links MAY vary without changing lane coordinates. Repeated nodes that are intended to share a vertical plane MUST NOT drift independently by arbitrary offsets. Off-axis positions are permitted when specified as distinct lanes, angular attachments or documented optical corrections; the system is not restricted to rectilinear links.
+
+The I1-R1 design study retains its asymmetric connection graph while applying provisional side lanes at x = ±1.35U, a 1.025U row pitch and 2.05U primary-node pitch. This is a successful prototype alignment scheme, not a universal fixed pitch or lane count. Other compound families may declare different lane systems; establish a consistent quantized proposal through further visual testing before fixing the global lattice. Reference: [I1 alignment comparison](https://github.com/lordexious/Cryptoglyph-Necrotek/blob/review/nws-0.1-design-atlas/docs/design/i1-alignment-revision.svg).
+
 ### 4.3 Density and composition
 
 - The central axis MUST be perceptually dominant, but need not be a solid uninterrupted line. Word gaps MUST break the reading connection.
@@ -90,6 +120,7 @@ Small nodes and thin strokes MUST survive clean monochrome rendering. Intentiona
 - Do not enclose every glyph in a repeating cage. Squares, triangles, and enclosed loops are allowed only when they serve a distinct structural role.
 - Crossings MUST be classified as logical junctions or passes; if both can look identical, introduce a distinguishing gap, bridge or node.
 - Meaning MUST remain recoverable at the supported visual scale. Decorative traces MUST be outside the reading envelope or explicitly marked nonlinguistic.
+- Where side-lane context modifiers are supported, distinguish the primary content from scoped secondary features; branch ownership, modifier scope, and attachment points MUST be deterministic.
 
 ## 5. Reading direction and boundaries
 
@@ -227,6 +258,8 @@ Before approving a candidate glyph set:
 - Render frequent words, mixed-length words, all valid connector pairs, and deliberately ambiguous pairs.
 - Compare the same inscription at several scales and stroke widths, including black/white inversion.
 - Inspect deliberate junctions, crossings, detached elements, word breaks, overlapping outlines and column boundaries.
+- Check each declared node center against the applicable lane/row rules; verify that asymmetric features remain intentional and that a geometric alignment correction does not silently alter the encoded connection graph.
+- Where a context or emphasis layer is proposed, validate its explicit scope and independent decode; do not infer meaning from arbitrary offsets, color or glow.
 - Verify geometry equality across SVG and Canvas outputs, independent of styling.
 - Run round-trip checks for supported orthographic strings, compounds, numbers, boundaries and declared semantic modifiers.
 - Exhaustively round-trip 0–255 and test each supported numeric width boundary; include 0, 20, 255, 256 and the largest allowed value.

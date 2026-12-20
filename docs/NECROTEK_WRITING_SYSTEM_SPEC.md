@@ -48,6 +48,21 @@ The approved geometric principle is **consistent geometric alignment without req
 
 The project SHOULD explore a multi-channel inscription: a central text or concept sequence with optional side-lane modifiers for context, emphasis, relation and hierarchy. Secondary layers MUST have declared scope and identity and MUST NOT be confused with decorative styling or accidental offsets. A later formal grammar may reserve distinct marks for tone (for example assertion, inquiry, urgency or emphasis) and for command/response protocols. These are candidate classes; none imply an approved mapping, official language, or a universal command format. Keep them optional, human-decodable and distinct from the orthographic payload.
 
+### 2.2 Meaningful density and separable embellishment (approved design direction)
+
+EXIOUS (2026-12-20): **Necrotek should look intricate because it is information-dense, not because simple information is rendered with unnecessary complexity.** Mechanical logic, not visual ornamentation, is the starting point. This is a project design interpretation, not a claim about a canonical Necron grammar or uniform Necron behavior.
+
+- **Minimum sufficient geometry.** Use the least elaborate unambiguous structure that expresses the intended information and its scope. Prefer a continuous connection, a shared anchor, a reserved position or a change in topology over adding a new independent mark when the two encodings are equally readable.
+- **Complexity is earned.** More complex forms SHOULD correspond to more encoded information, a necessary structural distinction, or an explicitly defined supplementary channel. A simple message need not be visually elaborate; a dense message may become intricate through composition. Do not maximize stroke count or complexity as an aesthetic objective.
+- **Information-bearing absence.** Absence, interruption and occupancy MAY carry meaning only at declared, distinguishable positions in a valid structure. For example, in the approved quadrant arithmetic approach, a connected numeric spine without a cradle expresses addition; unconnected neighboring numbers do not.
+- **Functional separation of layers.** Distinguish (1) primary text, magnitude or concept data, (2) structural syntax such as scope, classes and boundaries, (3) explicitly scoped metadata such as rank, identity, authority or tone, and (4) optional nonsemantic embellishment. Each information-bearing channel MUST have deterministic decoding. A rank or dynastic marker that conveys information is metadata, not mere ornament.
+- **Separable embellishment.** Ceremonial or stylistic accents MAY reflect culture and hierarchy but MUST be perceptually distinguishable from primary payload and grammatical operators. A purely decorative layer MUST be removable without modifying any encoded meaning, including rank if rank is asserted. Reserve its placement or declare its style profile; never allow arbitrary ornament to fill a meaningful empty position or mimic a legal grammatical marker.
+- **Prefer reversible rules over elaborate artwork.** A more expressive glyph family SHOULD use reusable primitives, compositional geometry and stable lanes. Compare alternatives using readability, clear space, reversible information content and occupied dimensions, not only aesthetic preference.
+
+Review test for new forms: identify the encoded information or structural role of each feature; identify intentional absence; remove optional decoration and verify that decoding is unchanged; check that the remaining geometry is unambiguous at the supported scale. Ornament is allowed, but is not a substitute for information.
+
+The working numerical precedent is [connected quadrant operators](https://github.com/lordexious/Cryptoglyph-Necrotek/blob/review/namns-quadrant-operators/docs/design/QUADRANT_OPERATORS.md): a bare axial link expresses addition, while occupancy of four cradle quarters provides the remaining operator capacity without independent operator decorations. Circuit and orbital profiles retain the same logical grammar.
+
 The protocol and numeration layers may eventually support bounded message framing and validation (e.g., explicit class/length delimiters and optional check features). Binary numeration is our engineering choice, not an established Necron canonical radix. Do not introduce redundancy or ornaments into the base writing solely for appearance.
 
 ## 3. Profiles and compatibility
@@ -119,7 +134,7 @@ The I1-R1 design study retains its asymmetric connection graph while applying pr
 - Use asymmetric branches, partial connections, diagonal and Z braces, and freestanding aligned features where they carry a declared role.
 - Do not enclose every glyph in a repeating cage. Squares, triangles, and enclosed loops are allowed only when they serve a distinct structural role.
 - Crossings MUST be classified as logical junctions or passes; if both can look identical, introduce a distinguishing gap, bridge or node.
-- Meaning MUST remain recoverable at the supported visual scale. Decorative traces MUST be outside the reading envelope or explicitly marked nonlinguistic.
+- Meaning MUST remain recoverable at the supported visual scale. Use the minimum sufficient, unambiguous geometry. Decorative traces MUST be outside the reading envelope or explicitly marked nonlinguistic, and removing them MUST NOT alter any semantic, syntactic or metadata decoding.
 - Where side-lane context modifiers are supported, distinguish the primary content from scoped secondary features; branch ownership, modifier scope, and attachment points MUST be deterministic.
 
 ## 5. Reading direction and boundaries

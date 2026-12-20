@@ -98,7 +98,7 @@ def chain():
     g.line(-1.26,2.88,-.5,2.88)
     return g
 
-def interlocked():
+def interlocked_original():
     # Experimental shared-anchor cluster. Unlike the modular specimens, this is not
     # merely a concatenation: three primary nodes share secondary bracing.
     g=Glyph(6.25)
@@ -114,6 +114,28 @@ def interlocked():
                 ('j2','l3'),('l3','l4'),('l4','c'),('r3','r4'),('r4','c')]:
         g.edge(a,b)
     g.line(0,5.92,-.86,5.92)
+    return g
+
+def interlocked():
+    # Revision 1: preserve original asymmetric topology; side nodes share
+    # fixed vertical lanes at x=±1.35U and a common axial row grid.
+    original=interlocked_original()
+    g=Glyph(6.25)
+    pitch=1.025
+    first=.75
+    rows={'a':0,'j1':1,'b':2,'j2':3,'c':4,
+          'l1':0,'l2':1,'l3':3,'l4':4,
+          'r1':1,'r2':2,'r3':3,'r4':4}
+    for name,(x,y,r) in original.nodes.items():
+        if name in rows:
+            y=first+rows[name]*pitch
+            x=-1.35 if name.startswith('l') else 1.35 if name.startswith('r') else 0
+        g.node(name,x,y,r)
+    for a,b in original.edges:
+        g.edge(a,b)
+    # The asymmetric notch remains; its length is half the side-lane offset
+    # and it occupies the next row on the same axial grid.
+    g.line(0,first+5*pitch,-.675,first+5*pitch)
     return g
 
 INTERLOCKED={'I1':interlocked()}
@@ -219,7 +241,7 @@ def studies():
         out.append(block(g,x,y+25,45,ink))
         out.append(t(x,y+223,f'{g.h:g}U axis',13,400,muted,'middle'))
     out.append(rect(692,180,742,852,'#10231d','#2e473d',15))
-    out+= [t(718,217,'Inscription compositions',23,700,ink),t(718,244,'B tests shared anchors rather than concatenation.',15,400,muted)]
+    out+= [t(718,217,'Inscription compositions',23,700,ink),t(718,244,'B tests shared anchors aligned to a regular node grid.',15,400,muted)]
     examples=[('A / Alternating', [['F1','F3'],['F4','F2']]),('B / Interlocked',[['I1'],['F5','F3']]),('C / Asymmetric',[['F5','F1'],['F6','F3']])]
     # Scale all columns identically to compare physical rhythm and length.
     for i,(label,seq) in enumerate(examples):
@@ -228,7 +250,7 @@ def studies():
         s,end=specimen(seq,x,y+8,u,ink)
         assert y+8+end < 1020, (label,end)
         out.append(s)
-    out+= [t(67,1081,'All strokes are clean vectors. F1–F6 and I1 (shared-anchor cluster) are experimental IDs, not phonetic or semantic assignments.',17,400,muted),
+    out+= [t(67,1081,'All strokes are clean vectors. F1–F6 and I1 (grid-aligned shared-anchor cluster) are experimental IDs, not phonetic or semantic assignments.',17,400,muted),
            t(67,1110,'Primary / secondary diameter ratio 1 : 0.55. Shared axial ports connect visually; intentionally detached features remain separate.',15,400,muted)]
     return ''.join(out)+'</svg>'
 
@@ -247,6 +269,42 @@ def stroke_study():
         out.append(block(INTERLOCKED['I1'],x+332,y+463,13,stroke=stroke))
     out.append(t(70,802,'U = primary node diameter. These are display comparisons, not guaranteed manufacturing or legibility thresholds.',16,400,'#52635a'))
     return ''.join(out)+'</svg>'
+
+def alignment_study():
+    w,h=1120,790
+    out=[svg_begin(w,h,'Necrotek I1 node alignment revision','Side-by-side comparison of the irregular original and a grid-aligned asymmetric compound with the same connection graph.'),
+         rect(0,0,w,h,'#0b1513')]
+    ink='#d5f8db';muted='#91ae9b';accent='#72cd91'
+    out+=[t(58,58,'NECROTEK / NWS-0.1',18,700,accent),t(58,108,'I1 node alignment',43,700,ink),
+          t(58,143,'Asymmetric topology retained; consistent left/right lanes and axial row spacing.',17,400,muted)]
+    for i,(label,subtitle,g) in enumerate([('I1 / R0','Original irregular arrangement',interlocked_original()),('I1 / R1','Revised grid-aligned arrangement',interlocked())]):
+        x=58+i*512;y=180
+        out.append(rect(x,y,492,551,'#10231d','#2e473d',14))
+        out.append(t(x+24,y+41,label,26,700,ink))
+        out.append(t(x+24,y+72,subtitle,16,400,muted))
+        # The dashed grid is non-glyph annotation and deliberately highlights alignment.
+        cx=x+246; gy=y+108; scale=61
+        for lane in [-1.35,0,1.35]:
+            out.append(line(cx+scale*lane,gy-16,cx+scale*lane,gy+scale*6.42,'#39624b',1,'5 5'))
+        for row in range(6):
+            ry=gy+scale*(.75+row*1.025)
+            out.append(line(cx-125,ry,cx+125,ry,'#39624b',1,'5 5'))
+        out.append(block(g,cx,gy,scale,ink))
+        out.append(t(x+246,y+529,'Irregular lateral offsets' if i==0 else 'Fixed lanes x = ±1.35U • row pitch 1.025U',14,400,accent,'middle'))
+    out.append(t(58,765,'The dashed grid is a construction guide, not part of the glyph. Branch occupancy and topology remain asymmetric.',14,400,muted))
+    return ''.join(out)+'</svg>'
+
+def validate_alignment(g):
+    original=interlocked_original()
+    if set(g.edges)!=set(original.edges):
+        raise ValueError('Revision must preserve the original asymmetric connection graph')
+    for name,(x,y,r) in g.nodes.items():
+        if r==0: continue
+        expected_x=-1.35 if name.startswith('l') else 1.35 if name.startswith('r') else 0
+        row=(y-.75)/1.025
+        if abs(x-expected_x)>1e-8 or abs(row-round(row))>1e-8:
+            raise ValueError(f'I1 node {name} is off the regular grid')
+    print('I1: fixed lane, row and asymmetric connection topology verified')
 
 def validate(g, name, stroke=.13):
     circles=[p[1:] for p in g.geometry() if p[0]=='circle']
@@ -286,7 +344,8 @@ if __name__=='__main__':
         end='exit' if 'exit' in g.nodes else 'out'
         assert g.nodes[end][0:2] == (0,g.h)
         print(k, "validated circles / straight segments",validate(g,k))
-    for filename,data in [('primitive-atlas.svg',atlas()),('compound-studies.svg',studies()),('stroke-study.svg',stroke_study())]:
+    validate_alignment(INTERLOCKED['I1'])
+    for filename,data in [('primitive-atlas.svg',atlas()),('compound-studies.svg',studies()),('stroke-study.svg',stroke_study()),('i1-alignment-revision.svg',alignment_study())]:
         ET.fromstring(data)
         (OUT/filename).write_text(data+'\n',encoding='utf-8')
         print(filename,len(data),'characters')

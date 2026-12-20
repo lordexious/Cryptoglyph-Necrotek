@@ -2,13 +2,27 @@
 
 Cryptoglyph-Necrotek is a Necron-inspired, browser-based glyph renderer for the “Cryptic Language” script style. It supports PNG export and clean SVG export (no glow/blur filters). Runs locally via `file://` and can be hosted on GitHub Pages.
 
-## Features
-- Real-time glyph rendering (Canvas)
-- Resizable preview pane
-- Optional column wrap layout
-- Export: PNG
-- Export: SVG (clean vector geometry; **no glow**)
+## Features (v1.1.0 candidate)
+- Real-time glyph rendering with shared geometry for Canvas, PNG and SVG
+- Resizable preview pane with automatic fit or actual-scale viewing
+- Word wrapping into columns (enabled by default); explicit line breaks start new columns
+- Repeated spaces and tabs are preserved as inter-word spacing
+- Export the entire composition as PNG or SVG, even when the preview is cropped
+- Black or transparent export background; clean SVG has **no glow**
+- Inline warning for unsupported characters (A–Z, period and comma are currently supported)
 - Local-first: no server required
+
+## Architecture and compatibility
+
+All glyph definitions and the bottom-half ambiguity connector are retained from v1.0.0. The layout records line, ellipse and arc primitives, computes their bounds, and passes the same geometry to the Canvas and SVG renderers. Export bounds derive from the composition, not the preview viewport.
+
+The fit option only changes the preview scale when needed. PNG and SVG exports retain the selected scale; PNG includes glow if enabled, SVG does not. The black or transparent option applies to exports, while the preview keeps a black background. Oversized PNGs are rejected with an instruction to reduce scale or export SVG instead.
+
+The script is a case-insensitive transliteration system, not a secure encryption method. Numerals, additional punctuation and decoding are planned separately.
+
+## Tests
+
+Run `node --test tests/geometry.test.cjs` with Node.js. The tests exercise the shared geometry and SVG generation without dependencies. Browser-level testing is still required for clipboard, PNG downloads, resize and mobile layout.
 
 ## Credits & Attribution
 - Concept reference: **“Cryptic Language – Times Ultra-New Roman”** by **MAGEEK**  
@@ -31,3 +45,4 @@ Cryptoglyph-Necrotek is a Necron-inspired, browser-based glyph renderer for the 
 
 ## License
 MIT
+

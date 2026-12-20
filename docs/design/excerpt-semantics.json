@@ -1,0 +1,60 @@
+{
+  "schema": "necrotek.semantic-passage-study@0.1",
+  "entities": [
+    {"id": "D1", "category": "named_treatment", "label": "oseltamivir"},
+    {"id": "D2", "category": "named_domain", "label": "influenza antiviral domain"},
+    {"id": "G1", "category": "treatment_group", "regimen": {"kind": "receive", "treatment": "D1", "duration": {"value": "5", "unit": "day"}}},
+    {"id": "G2", "category": "treatment_group", "regimen": {"kind": "receive", "treatment": "D1", "duration": {"value": "10", "unit": "day"}}},
+    {"id": "G3", "category": "treatment_group", "regimen": {"kind": "no_treatment_in_class", "class": "antiviral"}}
+  ],
+  "clauses": [
+    {
+      "id": "E1",
+      "mood": "assert",
+      "predicate": "random_assignment",
+      "period": {"relation": "between", "start": "2020-03-01", "end": "2026-03-13"},
+      "population": {"count": "442", "kind": "participant"},
+      "assignments": [{"group": "G1", "assigned": "162"}, {"group": "G2", "assigned": "156"}, {"group": "G3", "assigned": "124"}],
+      "setting": {"sites": "139", "countries": "18"}
+    },
+    {
+      "id": "E2",
+      "mood": "assert",
+      "predicate": "adaptive_analysis",
+      "qualifiers": ["scheduled"]
+    },
+    {
+      "id": "E3",
+      "mood": "assert",
+      "predicate": "criterion_met",
+      "at_event": "E2",
+      "subjects": ["G1", "G2"],
+      "quantifier": "each",
+      "criterion": {
+        "kind": "inferiority_threshold",
+        "predefined": true,
+        "comparison": "strictly_less_than",
+        "quantity": {"value": "0.2", "unit": "percent", "measure": "probability"},
+        "proposition": {"predicate": "optimal_treatment", "candidate": "each_subject", "domain": "D2"}
+      }
+    },
+    {
+      "id": "E4",
+      "mood": "assert",
+      "predicate": "cease",
+      "activity": "recruitment",
+      "trigger": "E3"
+    },
+    {
+      "id": "E5",
+      "mood": "assert",
+      "predicate": "death_outcome",
+      "time": {"relation": "by", "value": "90", "unit": "day", "origin": "unspecified_in_excerpt"},
+      "outcomes": [
+        {"group": "G3", "deaths": "17", "denominator": "124", "reported_percent": "14"},
+        {"group": "G1", "deaths": "32", "denominator": "162", "reported_percent": "20"},
+        {"group": "G2", "deaths": "30", "denominator": "155", "reported_percent": "19"}
+      ]
+    }
+  ]
+}

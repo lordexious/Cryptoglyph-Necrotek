@@ -1,6 +1,6 @@
 # Axial semantic study 01 — Integrated predication
 
-**Profile:** `axial-semantic@0.1-study1`  
+**Profile:** `axial-semantic@0.1-study1-r1`  
 **Status:** Original, experimental geometry for review. No official Necron decoding, no runtime application change. The semantic profile extends the project beyond spelling substitution; the independent legacy, orthographic, phonetic and numerical profiles are retained.
 
 [Progressive composition](semantic-composition.svg) · [Compound anatomy](semantic-anatomy.svg) · [Semantic contrasts](semantic-contrasts.svg)
@@ -30,7 +30,7 @@ Occupancy masks are printed in left/right order. Absence is deliberately differe
 
 | Row | Station | Neither (00) | Left only (10) | Right only (01) | Both (11) |
 | --- | --- | --- | --- | --- | --- |
-| 0 | Header half-bar | Invalid | COMMAND | QUERY | ASSERT |
+| 0 | Header half-bar | Invalid | ASSERT | QUERY | COMMAND |
 | 0 | Detached metadata nodes | Unspecified | AUTHORIZATION_ASSERTED | IMMEDIATE | Both |
 | 1 | Predicate root leaf | STATE | SET | OBSERVE | HOLD |
 | 2 | Shared relation anchor | No property | ACTIVE | DORMANT | Reserved |
@@ -39,7 +39,7 @@ Occupancy masks are printed in left/right order. Absence is deliberately differe
 
 Rows 0–4 indicate roles, not a universal alphabet. In a STATE proposition the row-2 property is asserted or queried. Under SET it is a desired result; HOLD makes it a maintained property. OBSERVE omits it. The optional row-4 property restricts the target of SET or OBSERVE; it does not assert the operation actually took place. ACTIVE and DORMANT are operational-state concepts, not generic true/false or grammatical negation. The same left/right state distinction is used at both relationship stations.
 
-Root-leaf assignments, header directions and detached metadata occupancy are provisional. Do not infer meaning from a mirror except where a station explicitly defines that mapping.
+EXIOUS approved swapping command and assertion (2026-12-20): a full bar is COMMAND, left half ASSERT, right half QUERY. This is a breaking change from the unreleased study 01 header assignment, so revision R1 identifies the mapping. Root-leaf assignments and detached metadata occupancy remain provisional. Do not infer meaning from a mirror except where a station explicitly defines that mapping.
 
 ### Valid combinations
 

@@ -1,6 +1,6 @@
 # NAMNS — Connected quadrant operator grammar (A3 / B3)
 
-**Status:** Candidate revision of [A2/B2 mathematical notation](MATHEMATICAL_NOTATION.md) following EXIOUS's request. Preserve both orbital and circuit architectures. No live application changes. All artworks are original, not transcriptions of official Warhammer assets.
+**Status:** Working arithmetic architecture approved by EXIOUS (2026-12-20). The bare link and four-quarter cradle topology, with parallel circuit/orbital rendering profiles, advance as the working design. Individual non-addition mask assignments and numerical metadata remain provisional. This revises [A2/B2 mathematical notation](MATHEMATICAL_NOTATION.md); no live application changes. All artworks are original, not transcriptions of official Warhammer assets.
 
 ## Design intent
 
@@ -49,4 +49,4 @@ The A2/B2 operator and postfix codes are not silently reused. In A3/B3 the **ent
 
 Run `python3 generate_quadrant_operators.py` in this directory. It generates original SVG sheets; checks all 16 occupancy signatures for each of two styles, recovers masks from the exact generated SVG primitive elements (not from the original mask), parses 128 rendered mask/value cases and 72 linked chains with every defined incoming operator and representative signed or multi-cell operands, rejects ambiguous initial/incoming operator cases, checks key axial/side clearances analytically, and verifies the representative arithmetic examples. Sheets were rasterized and visually inspected. This is not an independent image-reading or manufacturing validation, a general collision checker, or a claim of canonical Necron math.
 
-**Recommendation:** adopt the bare link and four-segment topology as the working arithmetic architecture, keep A3/B3 paired as visually distinct profiles, and review the exact masks before mapping the seven reserved combinations.
+**Decision:** The bare link and four-segment topology are accepted as the working arithmetic architecture; A3/B3 remain paired profiles. Review exact remaining masks, scope geometry and distinct numerical metadata before integration. The seven unused masks remain reserved.
